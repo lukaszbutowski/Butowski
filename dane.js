@@ -296,7 +296,7 @@ window.STRONA = {
     // Z Dysku (folder „Wystawa w Tu Baza”): tytuł, technika i rok z sygnatury ołówkiem („JA - LEŃ … sito … 2024”); wymiary nieznane
     { id: "ja-len", plik: "obrazy/prace/ja-len.jpg", mini: "obrazy/prace/m/ja-len.jpg", szer: 2000, wys: 1425, tytul: "Ja-leń", technika: "serigrafia", wymiary: "", rok: 2024, dzial: "grafika", glowna: false },
     // Z Dysku: technika i wymiary nieznane, rok wzięty z daty pliku (2012) — do sprawdzenia
-    { id: "africae-terra", plik: "obrazy/prace/africae-terra.jpg", mini: "obrazy/prace/m/africae-terra.jpg", szer: 2000, wys: 1500, tytul: "Africae terra", technika: "", wymiary: "", rok: 2012, dzial: "grafika", glowna: false },
+    { id: "africae-terra", plik: "obrazy/prace/africae-terra.jpg", mini: "obrazy/prace/m/africae-terra.jpg", szer: 2000, wys: 1500, tytul: "Africae terra", technika: "", wymiary: "", rok: 2007, dzial: "grafika", glowna: false },
     { id: "tak-sobie-chlapie", plik: "obrazy/prace/tak-sobie-chlapie.jpg", mini: "obrazy/prace/m/tak-sobie-chlapie.jpg", szer: 2000, wys: 1509, tytul: "Tak sobie chlapię", tytulEn: "I like to splash a lot meaninglessly", technika: "litografia barwna", wymiary: "100 × 70 cm", rok: 2017, dzial: "grafika", glowna: false },
     { id: "lewi-i-prawi", plik: "obrazy/prace/lewi-i-prawi.jpg", mini: "obrazy/prace/m/lewi-i-prawi.jpg", szer: 2000, wys: 693, tytul: "Lewi i prawi", technika: "litografia barwna, collage", wymiary: "70 × 200 cm", rok: 2017, dzial: "grafika", glowna: false },
     { id: "huomi-famosi", plik: "obrazy/prace/huomi-famosi.jpg", mini: "obrazy/prace/m/huomi-famosi.jpg", szer: 1515, wys: 2000, tytul: "Huomi Famosi", technika: "litografia", wymiary: "70 × 50 cm", rok: 2017, dzial: "grafika", glowna: false },
