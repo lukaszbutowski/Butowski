@@ -416,7 +416,6 @@ window.STRONA = {
     { id: "ustrzelony", plik: "obrazy/prace/ustrzelony.jpg", mini: "obrazy/prace/m/ustrzelony.jpg", szer: 1400, wys: 2000, tytul: "Ustrzelony", technika: "akryl na papierze", wymiary: "", rok: 2009, dzial: "rysunek", glowna: false },
     { id: "utrata-dziewictwa-rysunek", plik: "obrazy/prace/utrata-dziewictwa-rysunek.jpg", mini: "obrazy/prace/m/utrata-dziewictwa-rysunek.jpg", szer: 999, wys: 643, tytul: "Utrata dziewictwa", technika: "technika własna", wymiary: "ok. A4", wymiaryEn: "approx. A4", rok: 2009, dzial: "rysunek", glowna: false },
     { id: "zlodziej-beretow", plik: "obrazy/prace/zlodziej-beretow.jpg", mini: "obrazy/prace/m/zlodziej-beretow.jpg", szer: 1277, wys: 2000, tytul: "Złodziej beretów", technika: "", wymiary: "", rok: 2009, dzial: "rysunek", glowna: false },
-    { id: "bez-tytulu-2013", plik: "obrazy/prace/bez-tytulu-2013.jpg", mini: "obrazy/prace/m/bez-tytulu-2013.jpg", szer: 1757, wys: 1254, tytul: "Bez tytułu", tytulEn: "Untitled", technika: "", wymiary: "", rok: 2013, dzial: "rysunek", glowna: false },
 
     // ---------- SZKICE (osobny dział, nie pokazuje się w „Wszystkie”) ----------
     // Tytuły z nazw plików; „Szkic N” = bez tytułu (wg info od autora: szkicownik A4)
