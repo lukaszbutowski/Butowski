@@ -389,6 +389,7 @@ window.STRONA = {
     { id: "podroznik", plik: "obrazy/prace/podroznik-140x160.jpg", szer: 471, wys: 417, tytul: "Podróżnik", technika: "olej na płótnie", wymiary: "160 × 140 cm", rok: null, dzial: "malarstwo", glowna: false },
     { id: "podroznik-0", plik: "obrazy/prace/podroznik-0.jpg", szer: 471, wys: 419, tytul: "Podróżnik 0", technika: "olej na płótnie", wymiary: "140 × 130 cm", rok: null, dzial: "malarstwo", glowna: false },
     { id: "podroznik-6", plik: "obrazy/prace/podroznik-6.jpg", szer: 469, wys: 462, tytul: "Podróżnik 6", technika: "olej na płótnie", wymiary: "140 × 140 cm", rok: null, dzial: "malarstwo", glowna: false },
+    { id: "wyprawa-na-lodki", plik: "obrazy/prace/wyprawa-na-lodki.jpg", szer: 224, wys: 293, tytul: "Wyprawa na łódki", technika: "olej na płótnie", wymiary: "60 × 40 cm", rok: null, dzial: "malarstwo", glowna: false, uwaga: "zdjęcie próbne, niska rozdzielczość", uwagaEn: "preview photo, low resolution" },
 
     // ---------- RYSUNEK ----------
     // Z folderu „rysunek dla kloda”: kody p1…p11 i szerokość z maszynowych podpisów pod pracami; technika, wysokość i rok nieznane
