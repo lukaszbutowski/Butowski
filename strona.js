@@ -19,6 +19,7 @@
       lata: "Lata", dzialy: "Rodzaj prac", jezyk: "Język strony", nawigacja: "Nawigacja główna",
       pokaz: "Wybrane prace i wystawy", podglad: "Podgląd",
       pracownia: "Prowadzący pracownię litografii<br>na Akademii Sztuk Pięknych w Gdańsku",
+      beta: "wersja beta", betaOpis: "Strona jest w wersji beta: wciąż ją uzupełniamy i poprawiamy.",
       zdjecie: "zdjęcie", brakObrazu: "Nie udało się wczytać pliku: ",
       indywidualna: "Wystawa indywidualna", zbiorowa: "Wystawa zbiorowa", kuratorska: "Kuratorstwo i udział",
       katalog: "Katalog wystawy (PDF",
@@ -31,6 +32,7 @@
       lata: "Years", dzialy: "Type of work", jezyk: "Site language", nawigacja: "Main navigation",
       pokaz: "Selected works and exhibitions", podglad: "Preview",
       pracownia: "Head of the Lithography Studio<br>at the Academy of Fine Arts in Gdańsk",
+      beta: "beta version", betaOpis: "This website is a beta version: we are still adding content and making improvements.",
       zdjecie: "photo", brakObrazu: "Could not load file: ",
       indywidualna: "Solo exhibition", zbiorowa: "Group exhibition", kuratorska: "Curator and exhibitor",
       katalog: "Exhibition catalogue (PDF",
@@ -215,6 +217,9 @@
     document.querySelectorAll("#jezyk button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-jezyk") === jezyk));
     });
+    var beta = $("beta");
+    beta.textContent = t("beta");
+    beta.title = t("betaOpis");
     $("podglad-zamknij").setAttribute("aria-label", t("zamknij"));
     $("podglad-wstecz").setAttribute("aria-label", t("poprzednia"));
     $("podglad-dalej").setAttribute("aria-label", t("nastepna"));
@@ -223,6 +228,7 @@
     var stopka = $("stopka");
     stopka.innerHTML = "";
     stopka.appendChild(el("span", { text: "© " + new Date().getFullYear() + " " + D.imie }));
+    stopka.appendChild(el("span", { text: t("betaOpis") }));
     var k = D.kontakt || {};
     [["instagram", "Instagram"], ["facebook", "Facebook"]].forEach(function (s) {
       if (k[s[0]]) stopka.appendChild(el("a", { href: k[s[0]], rel: "noopener", target: "_blank", text: s[1] }));

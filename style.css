@@ -92,6 +92,15 @@ main:focus { outline: none; }
   color: var(--tusz); white-space: nowrap;
 }
 .logo:hover { color: var(--czerwien); }
+/* Etykieta wersji beta obok nazwiska */
+.beta {
+  margin-right: auto; margin-left: -1rem;
+  font: 400 .62rem/1 var(--groteska);
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--olowek);
+  border: 1px solid currentColor; padding: .3rem .5rem;
+  white-space: nowrap;
+}
 .menu { display: flex; align-items: center; gap: 2.2rem; }
 .menu a, .jezyk button {
   font: 400 .78rem/1 var(--groteska);
