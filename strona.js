@@ -178,6 +178,25 @@
 
   function proporcja(item) { return (item.szer && item.wys) ? (item.szer / item.wys) : 1.4; }
 
+  // Skala kafelka według rzeczywistej wielkości pracy: duże prace trochę większe, małe trochę mniejsze.
+  // Skala rośnie łagodnie (pierwiastek z pola do potęgi 0,45), żeby małe prace nie znikały, a duże nie zdominowały siatki.
+  // Prace bez wymiarów mają skalę 1 (jak praca ok. 100 × 70 cm).
+  var ARKUSZE = { A3: [29.7, 42], A4: [21, 29.7], A5: [14.8, 21] };
+  function polePracyCm2(p, r) {
+    var w = (p && p.wymiary) || "", m;
+    if ((m = w.match(/(\d+(?:[.,]\d+)?)\s*[×x]\s*(\d+(?:[.,]\d+)?)/))) return parseFloat(m[1].replace(",", ".")) * parseFloat(m[2].replace(",", "."));
+    if ((m = w.match(/\bA([345])\b/))) return ARKUSZE["A" + m[1]][0] * ARKUSZE["A" + m[1]][1];
+    if ((m = w.match(/szer\.?\s*(\d+(?:[.,]\d+)?)/i))) { var sz = parseFloat(m[1].replace(",", ".")); return sz * sz / r; }
+    return 0;
+  }
+  function skalaKafelka(item) {
+    if (item.typ !== "praca") return 1;
+    var pole = polePracyCm2(item.zrodlo, proporcja(item));
+    if (!pole) return 1;
+    var s = Math.pow(Math.sqrt(pole) / Math.sqrt(100 * 70), 0.45);
+    return Math.min(1.45, Math.max(0.55, s));
+  }
+
   // Kafelek w galerii (praca albo zdjęcie z wystawy)
   function kafelek(item, zPodpisem) {
     var link = el("a", { class: "praca-obraz", href: "#" + item.klucz, "aria-label": t("powieksz") + ": " + item.alt });
@@ -189,7 +208,7 @@
     });
     link.appendChild(img);
     link.addEventListener("click", function () { podgladZKlikniecia = true; });
-    return el("figure", { class: "praca", style: "--r:" + proporcja(item).toFixed(4) }, [
+    return el("figure", { class: "praca", style: "--r:" + proporcja(item).toFixed(4) + ";--s:" + skalaKafelka(item).toFixed(3) }, [
       link,
       zPodpisem ? el("figcaption", null, [
         el("span", { class: "praca-tytul", text: item.tytul }),
