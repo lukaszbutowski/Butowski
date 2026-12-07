@@ -143,9 +143,13 @@
 
   function osobny(dzial) { return !!(D.DZIALY && D.DZIALY[dzial] && D.DZIALY[dzial].osobno); }
 
-  function listaPrac(f) {
+  // Zestaw (np. „Osoby”) to jeden kafelek w galerii ze klikalnymi częściami; w podglądzie przeglądamy same części.
+  function listaPrac(f, kafelki) {
     f = f || filtr;
-    var lista = D.prace.filter(function (p) { return f === "wszystkie" ? !osobny(p.dzial) : p.dzial === f; });
+    var lista = D.prace.filter(function (p) {
+      if (f === "wszystkie" ? osobny(p.dzial) : p.dzial !== f) return false;
+      return kafelki ? !p.czescZestawu : !p.zestaw;
+    });
     return poRoku(lista, function (p) { return p.rok; }).map(elementPracy);
   }
 
@@ -191,6 +195,7 @@
   }
   function skalaKafelka(item) {
     if (item.typ !== "praca") return 1;
+    if (item.zrodlo && item.zrodlo.skala) return item.zrodlo.skala;  // skala ustawiona ręcznie w danych (np. duży zestaw)
     var pole = polePracyCm2(item.zrodlo, proporcja(item));
     if (!pole) return 1;
     var s = Math.pow(Math.sqrt(pole) / Math.sqrt(100 * 70), 0.45);
@@ -198,16 +203,30 @@
   }
 
   // Kafelek w galerii (praca albo zdjęcie z wystawy)
+  // Kolejność części zestawu 3 × 3 zgodnie z ruchem wskazówek zegara, od lewego górnego rogu: [wiersz, kolumna]
+  var ZESTAW_3X3 = [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2], [2, 1], [2, 0], [1, 0], [1, 1]];
+
   function kafelek(item, zPodpisem) {
-    var link = el("a", { class: "praca-obraz", href: "#" + item.klucz, "aria-label": t("powieksz") + ": " + item.alt });
+    var zestaw = item.zrodlo && item.zrodlo.zestaw;
+    var link = el(zestaw ? "div" : "a", zestaw ? { class: "praca-obraz zestaw" } : { class: "praca-obraz", href: "#" + item.klucz, "aria-label": t("powieksz") + ": " + item.alt });
     var img = obraz(item, true, true);
-    img.alt = "";
+    img.alt = zestaw ? item.alt : "";
     img.addEventListener("error", function () {
       link.classList.add("blad");
       link.textContent = t("brakObrazu") + item.plik;
     });
     link.appendChild(img);
-    link.addEventListener("click", function () { podgladZKlikniecia = true; });
+    if (zestaw) {
+      D.prace.filter(function (p) { return p.czescZestawu === item.zrodlo.id; }).forEach(function (p, i) {
+        var pozycja = ZESTAW_3X3[i]; if (!pozycja) return;
+        var cz = elementPracy(p);
+        var a = el("a", { class: "zestaw-czesc", href: "#" + cz.klucz, "aria-label": t("powieksz") + ": " + cz.alt, style: "left:" + (pozycja[1] * 100 / 3).toFixed(3) + "%;top:" + (pozycja[0] * 100 / 3).toFixed(3) + "%" });
+        a.addEventListener("click", function () { podgladZKlikniecia = true; });
+        link.appendChild(a);
+      });
+    } else {
+      link.addEventListener("click", function () { podgladZKlikniecia = true; });
+    }
     return el("figure", { class: "praca", style: "--r:" + proporcja(item).toFixed(4) + ";--s:" + skalaKafelka(item).toFixed(3) }, [
       link,
       zPodpisem ? el("figcaption", null, [
@@ -346,7 +365,7 @@
   function zbudujPrace() {
     var w = $("widok-prace");
     w.innerHTML = "";
-    var lista = listaPrac();
+    var lista = listaPrac(null, true);
 
     var lata = [];
     lista.forEach(function (it) { var k = klucz(it.rok); if (lata.indexOf(k) < 0) lata.push(k); });
