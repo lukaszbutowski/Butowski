@@ -279,7 +279,10 @@
   function zbierzSlajdy() {
     var prace = D.prace.filter(function (p) { return p.glowna; }).map(elementPracy);
     if (!prace.length && !D.wystawy.length) prace = D.prace.slice(0, 5).map(elementPracy);
-    var zdjecia = listaZdjec().filter(function (z) { return z.glowna; });
+    // Na stronie głównej tylko zdjęcia z wystaw indywidualnych (na zbiorowych są też cudze prace)
+    var zdjecia = listaZdjec().filter(function (z) {
+      return z.glowna && (!z.wystawa.rodzaj || z.wystawa.rodzaj === "indywidualna");
+    });
     var wynik = [], i = 0;
     while (i < prace.length || i < zdjecia.length) {
       if (zdjecia[i]) wynik.push(zdjecia[i]);

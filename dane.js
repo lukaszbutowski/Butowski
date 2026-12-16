@@ -136,6 +136,8 @@ window.STRONA = {
   /*
     ZDJĘCIA Z WYSTAW I WYDARZEŃ. Zakładka „Wystawy” pojawi się sama, gdy dodasz pierwszy wpis.
     Zdjęcia z glowna: true przewijają się w pokazie na stronie głównej na przemian z pracami
+    (tylko z wystaw indywidualnych: na zdjęciach z wystaw zbiorowych i kuratorskich są też cudze prace,
+    więc strona pomija je w pokazie nawet z glowna: true)
     i wypełniają cały kadr (mogą być lekko przycięte na brzegach). Wzór:
 
     { id: "sztuka-katastrofy-tubaza", tytul: "Sztuka Katastrofy", tytulEn: "Art of Disaster",
@@ -167,7 +169,7 @@ window.STRONA = {
       ] },
     { id: "tidaholm-2026", tytul: "9th International Lithographic Symposium", miejsce: "Muzeum Litografii, Tidaholm, Szwecja", miejsceEn: "Museum of Lithography, Tidaholm, Sweden", rok: 2026, rodzaj: "zbiorowa",
       zdjecia: [
-        { plik: "obrazy/wystawy/tidaholm-2026-1.jpg", mini: "obrazy/wystawy/m/tidaholm-2026-1.jpg", szer: 1576, wys: 1184, glowna: true },
+        { plik: "obrazy/wystawy/tidaholm-2026-1.jpg", mini: "obrazy/wystawy/m/tidaholm-2026-1.jpg", szer: 1576, wys: 1184 },
         { plik: "obrazy/wystawy/tidaholm-2026-2.jpg", mini: "obrazy/wystawy/m/tidaholm-2026-2.jpg", szer: 1576, wys: 1180 },
         { plik: "obrazy/wystawy/tidaholm-2026-3.jpg", mini: "obrazy/wystawy/m/tidaholm-2026-3.jpg", szer: 1258, wys: 1800 }
       ] },
