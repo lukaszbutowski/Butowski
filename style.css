@@ -375,3 +375,41 @@ main:focus { outline: none; }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
+
+/* ---------- Tablica 18+ (bramka.js) ----------
+   Biała plansza na całe okno, oba języki naraz, bo gość jeszcze nie wybrał języka.
+   Treść strony zostaje pod spodem w HTML-u (ważne dla wyszukiwarek), tylko zasłonięta. */
+.bramka-ekran { display: none; }
+html.bramka body { overflow: hidden; }
+html.bramka .bramka-ekran {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2.5rem;
+  position: fixed; inset: 0; z-index: 1000;
+  padding: var(--margines);
+  background: var(--papier); color: var(--tusz);
+  text-align: center; overflow-y: auto;
+}
+.bramka-logo { margin: 0; font: 450 clamp(1.25rem, 2.1vw, 1.8rem)/1 var(--groteska); }
+.bramka-tresc {
+  max-width: 34rem; display: flex; flex-direction: column; gap: .9rem;
+  font: 400 1.15rem/1.5 var(--szeryf);
+}
+.bramka-tresc:focus { outline: none; }
+.bramka-tresc p { margin: 0; text-wrap: balance; }
+.bramka-tytul {
+  margin: 0 0 .4rem; font: 400 .8rem/1 var(--groteska);
+  letter-spacing: .2em; text-transform: uppercase; color: var(--czerwien);
+}
+.bramka-tytul .bramka-en { color: var(--olowek); }
+.bramka-tresc p.bramka-en { color: var(--grafit); font-style: italic; font-size: 1.05rem; }
+.bramka-przyciski { display: flex; flex-direction: column; align-items: center; gap: .9rem; margin-top: 1.5rem; }
+.bramka-przyciski button {
+  display: flex; flex-direction: column; gap: .2rem; align-items: center;
+  min-width: min(20rem, 100%); padding: .85rem 1.4rem;
+  font: 450 1rem/1.25 var(--groteska); color: var(--tusz);
+  background: none; border: 1px solid var(--tusz); cursor: pointer;
+}
+.bramka-przyciski button .bramka-en { font-size: .85rem; color: var(--olowek); }
+.bramka-przyciski .bramka-nie { border-color: transparent; color: var(--grafit); font-size: .92rem; padding-block: .5rem; }
+.bramka-przyciski button:hover, .bramka-przyciski button:focus-visible { color: var(--czerwien); border-color: var(--czerwien); outline: none; }
+.bramka-przyciski .bramka-nie:hover, .bramka-przyciski .bramka-nie:focus-visible { border-color: transparent; text-decoration: underline; }

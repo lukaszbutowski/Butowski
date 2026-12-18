@@ -11,9 +11,26 @@
   <link rel="preload" href="fonty/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonty/jost-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M11 6v20h11M7 18l8-5' fill='none' stroke='%2355534e' stroke-width='1.6'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261207c">
+  <link rel="stylesheet" href="style.css?v=20261218a">
+  <script>/* Tablica 18+: pokazuje się, jeśli brak zgody z ostatnich 30 dni */(function(){try{var z=+localStorage.getItem("pelnoletni");if(z&&Date.now()-z<2592e6)return}catch(e){}document.documentElement.classList.add("bramka")})();</script>
 </head>
 <body class="widok-start">
+  <div class="bramka-ekran" id="bramka" role="dialog" aria-modal="true" aria-labelledby="bramka-tytul">
+    <p class="bramka-logo">Łukasz Butowski</p>
+    <div class="bramka-tresc" id="bramka-pytanie">
+      <h1 class="bramka-tytul" id="bramka-tytul"><span lang="pl">Uwaga</span> <span class="bramka-en" lang="en">/ Warning</span></h1>
+      <p lang="pl">Ta strona zawiera treści przeznaczone wyłącznie dla osób pełnoletnich.</p>
+      <p class="bramka-en" lang="en">This website contains content intended for adults only.</p>
+      <div class="bramka-przyciski">
+        <button type="button" class="bramka-tak" id="bramka-tak"><span lang="pl">Mam ukończone 18 lat, wchodzę</span><span class="bramka-en" lang="en">I am 18 or older, enter</span></button>
+        <button type="button" class="bramka-nie" id="bramka-nie"><span lang="pl">Nie mam 18 lat</span><span class="bramka-en" lang="en">I am under 18</span></button>
+      </div>
+    </div>
+    <div class="bramka-tresc" id="bramka-odmowa" tabindex="-1" hidden>
+      <p lang="pl">Przykro mi, ale treści na tej stronie nie są dla Ciebie. Zapraszam, gdy skończysz 18 lat.</p>
+      <p class="bramka-en" lang="en">Sorry, the content of this website is not for you. Please come back when you are 18.</p>
+    </div>
+  </div>
   <a class="pomin" href="#tresc" id="pomin">Przejdź do treści</a>
 
   <header class="naglowek" id="naglowek">
@@ -85,6 +102,7 @@
     </div>
   </div>
 
+  <script src="bramka.js?v=20261218a"></script>
   <script src="dane.js?v=20261216a"></script>
   <script src="strona.js?v=20261216a"></script>
 </body>
